@@ -1013,6 +1013,235 @@
   }
   body.dark .cal-mark-btn:hover { background: #F2EBDA; }
 
+  /* Dias de desafio no calendário */
+  .cal-day.in-challenge {
+    background: rgba(138, 123, 94, 0.14);
+  }
+  .cal-day.challenge-start {
+    border-left: 2px solid #8A7B5E;
+  }
+  .cal-day.challenge-end {
+    border-right: 2px solid #8A7B5E;
+  }
+  body.dark .cal-day.in-challenge {
+    background: rgba(230, 222, 212, 0.08);
+  }
+  body.dark .cal-day.challenge-start { border-left-color: #8B847C; }
+  body.dark .cal-day.challenge-end { border-right-color: #8B847C; }
+
+  /* Seção de desafios na aba Calendário */
+  .cal-challenges {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid #D6CAB0;
+  }
+  .cal-challenges-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .cal-challenges-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: #2C2419;
+    margin: 0;
+  }
+  .cal-challenge-add-btn {
+    background: none;
+    border: 1px solid #8A7B5E;
+    color: #2C2419;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 8px 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cal-challenge-add-btn:hover { background: rgba(184, 174, 154, 0.2); }
+  .cal-challenges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cal-challenges-empty {
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    color: #8A7E63;
+    padding: 20px;
+  }
+  .cal-challenge-item {
+    border: 1px solid #D6CAB0;
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cal-challenge-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cal-challenge-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #2C2419;
+    line-height: 1.2;
+  }
+  .cal-challenge-progress-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #8A7E63;
+    white-space: nowrap;
+  }
+  .cal-challenge-bar {
+    width: 100%;
+    height: 4px;
+    background: #E8DDC7;
+    position: relative;
+    overflow: hidden;
+  }
+  .cal-challenge-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #2C2419;
+    transition: width 200ms ease;
+  }
+  .cal-challenge-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    color: #8A7E63;
+  }
+  .cal-challenge-period {
+    letter-spacing: 0.05em;
+  }
+  .cal-challenge-del-btn {
+    background: none;
+    border: none;
+    color: #8A7E63;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 2px 4px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cal-challenge-del-btn:hover { color: #5B3A2A; }
+  .cal-challenge-item.done .cal-challenge-bar-fill { background: #5B3A2A; }
+  .cal-challenge-item.done .cal-challenge-name { color: #5B3A2A; }
+
+  body.dark .cal-challenges { border-top-color: #4A4640; }
+  body.dark .cal-challenges-title { color: #E6DED4; }
+  body.dark .cal-challenge-add-btn {
+    border-color: #4A4640;
+    color: #E6DED4;
+  }
+  body.dark .cal-challenge-add-btn:hover { background: rgba(230, 222, 212, 0.08); }
+  body.dark .cal-challenges-empty { color: #8B847C; }
+  body.dark .cal-challenge-item { border-color: #4A4640; }
+  body.dark .cal-challenge-name { color: #E6DED4; }
+  body.dark .cal-challenge-progress-label { color: #8B847C; }
+  body.dark .cal-challenge-bar { background: #2A2520; }
+  body.dark .cal-challenge-bar-fill { background: #E6DED4; }
+  body.dark .cal-challenge-bottom { color: #8B847C; }
+  body.dark .cal-challenge-del-btn { color: #8B847C; }
+  body.dark .cal-challenge-del-btn:hover { color: #E6DED4; }
+  body.dark .cal-challenge-item.done .cal-challenge-bar-fill { background: #CF94AD; }
+  body.dark .cal-challenge-item.done .cal-challenge-name { color: #CF94AD; }
+
+  /* Modal de novo desafio */
+  .modal-challenge { max-width: 460px; }
+  .challenge-modal-intro {
+    margin: 0 0 20px 0;
+    color: #8A7E63;
+    font-size: 14px;
+  }
+  .challenge-presets {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .challenge-preset-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: #F8F2E2;
+    border: 1px solid #D6CAB0;
+    cursor: pointer;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 150ms ease, border-color 150ms ease;
+  }
+  .challenge-preset-btn:hover {
+    background: #EFE7D1;
+    border-color: #8A7B5E;
+  }
+  .challenge-preset-days {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #2C2419;
+    line-height: 1;
+    min-width: 50px;
+    text-align: center;
+  }
+  .challenge-preset-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #2C2419;
+  }
+  .challenge-custom {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .challenge-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .challenge-field-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7E63;
+    font-weight: 600;
+  }
+  body.dark .challenge-modal-intro { color: #8B847C; }
+  body.dark .challenge-preset-btn {
+    background: #221A14;
+    border-color: #4A4640;
+  }
+  body.dark .challenge-preset-btn:hover {
+    background: #2D2219;
+    border-color: #8B847C;
+  }
+  body.dark .challenge-preset-days { color: #E6DED4; }
+  body.dark .challenge-preset-name { color: #E6DED4; }
+  body.dark .challenge-field-label { color: #8B847C; }
+
   /* Modal de relatório */
   .modal-report { max-width: 440px; }
   .report-totals {
@@ -1420,6 +1649,14 @@
       <span class="cal-today-label">daimokus hoje</span>
     </div>
     <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
+
+    <div class="cal-challenges" id="calChallenges">
+      <div class="cal-challenges-header">
+        <h2 class="cal-challenges-title">Desafios</h2>
+        <button class="cal-challenge-add-btn" id="calAddChallengeBtn">novo desafio</button>
+      </div>
+      <div class="cal-challenges-list" id="calChallengesList"></div>
+    </div>
   </div>
 </div>
 
@@ -1686,6 +1923,41 @@
     <div class="report-calendar" id="reportCalendar"></div>
     <div class="modal-actions">
       <button class="modal-btn cancel" onclick="closeModal('reportModal')">fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="challengeModal">
+  <div class="modal modal-challenge">
+    <h2>Novo desafio</h2>
+    <p class="challenge-modal-intro">Escolha um desafio pronto ou monte o seu.</p>
+    <div class="challenge-presets">
+      <button class="challenge-preset-btn" data-preset="100">
+        <span class="challenge-preset-days">100</span>
+        <span class="challenge-preset-name">100 dias de Daimoku</span>
+      </button>
+      <button class="challenge-preset-btn" data-preset="13">
+        <span class="challenge-preset-days">13</span>
+        <span class="challenge-preset-name">A Ida a Kamakura</span>
+      </button>
+    </div>
+    <div class="challenge-custom">
+      <label class="challenge-field">
+        <span class="challenge-field-label">Nome do desafio</span>
+        <input type="text" class="modal-input" id="challengeNameInput" placeholder="meu desafio" maxlength="60">
+      </label>
+      <label class="challenge-field">
+        <span class="challenge-field-label">Começando em</span>
+        <input type="date" class="modal-input" id="challengeStartInput">
+      </label>
+      <label class="challenge-field">
+        <span class="challenge-field-label">Duração (dias)</span>
+        <input type="number" class="modal-input" id="challengeDaysInput" min="1" max="1000" placeholder="100">
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('challengeModal')">cancelar</button>
+      <button class="modal-btn confirm-dark" id="challengeConfirmBtn">criar desafio</button>
     </div>
   </div>
 </div>
@@ -2018,7 +2290,7 @@ function subscribeCloud(storageKey) {
         if (panel) updateHeader(panel);
       }
       if (storageKey === 'daimoku-v1' && (changedChecked || changedDays)) {
-        try { renderCalendario(); } catch (e) {}
+        try { renderCalendario(); renderChallenges(); } catch (e) {}
       }
       initialSyncDone[storageKey] = true;
     }, (err) => {
@@ -2203,7 +2475,7 @@ function toggleCircle(index) {
   updateHeader(panel);
   persistChange(storageKey);
   flashStatus('salvo');
-  if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
+  if (storageKey === 'daimoku-v1') { try { renderCalendario(); renderChallenges(); } catch (e) {} }
 }
 
 function markNext() {
@@ -2236,7 +2508,7 @@ function markNext() {
       updateHeader(panel);
       persistChange(storageKey);
       flashStatus('salvo');
-      if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
+      if (storageKey === 'daimoku-v1') { try { renderCalendario(); renderChallenges(); } catch (e) {} }
 
       // se acabou de completar a folha, oferece automaticamente a nova folha
       if (set.size >= total) {
@@ -2264,7 +2536,7 @@ function undoLast() {
   updateHeader(panel);
   persistChange(storageKey);
   flashStatus('salvo');
-  if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
+  if (storageKey === 'daimoku-v1') { try { renderCalendario(); renderChallenges(); } catch (e) {} }
 }
 
 function openResetModal() {
@@ -2392,6 +2664,190 @@ function renderReport() {
   document.getElementById('reportCalendar').innerHTML = html;
 }
 
+// ===== Desafios de Daimoku =====
+const CHALLENGES_KEY = 'daimoku-challenges-v1';
+
+function loadChallenges() {
+  try {
+    const raw = localStorage.getItem(CHALLENGES_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) { return []; }
+}
+
+function saveChallenges(list) {
+  try {
+    localStorage.setItem(CHALLENGES_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+function addDaysToDateString(dateStr, delta) {
+  const parts = dateStr.split('-');
+  const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  d.setDate(d.getDate() + delta);
+  return dateToKey(d);
+}
+
+function challengeEndDate(ch) {
+  return addDaysToDateString(ch.startDate, ch.days - 1);
+}
+
+function dateInChallenge(dateKey, ch) {
+  return dateKey >= ch.startDate && dateKey <= challengeEndDate(ch);
+}
+
+function challengeBoundaries(dateKey) {
+  // Retorna info de todos os desafios que contêm esta data
+  const challenges = loadChallenges();
+  let anyIn = false;
+  let isStart = false;
+  let isEnd = false;
+  for (const ch of challenges) {
+    if (dateInChallenge(dateKey, ch)) {
+      anyIn = true;
+      if (dateKey === ch.startDate) isStart = true;
+      if (dateKey === challengeEndDate(ch)) isEnd = true;
+    }
+  }
+  return { anyIn, isStart, isEnd };
+}
+
+function countChallengeProgress(ch) {
+  const days = loadDays('daimoku-v1');
+  let done = 0;
+  for (let i = 0; i < ch.days; i++) {
+    const key = addDaysToDateString(ch.startDate, i);
+    if (days.has(key)) done++;
+  }
+  return done;
+}
+
+function formatChallengePeriodBR(ch) {
+  const parts = ch.startDate.split('-');
+  const inicio = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  const endKey = challengeEndDate(ch);
+  const fparts = endKey.split('-');
+  const fim = new Date(parseInt(fparts[0], 10), parseInt(fparts[1], 10) - 1, parseInt(fparts[2], 10));
+  function fmt(d) {
+    return String(d.getDate()).padStart(2, '0') + '/' +
+           String(d.getMonth() + 1).padStart(2, '0') + '/' +
+           d.getFullYear();
+  }
+  return fmt(inicio) + ' – ' + fmt(fim);
+}
+
+function renderChallenges() {
+  const list = loadChallenges();
+  const container = document.getElementById('calChallengesList');
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="cal-challenges-empty">Nenhum desafio no momento. Toque em novo desafio para começar um.</div>';
+    return;
+  }
+
+  // ordena: ativos primeiro (por data de início mais recente), depois concluídos
+  const hoje = dateToKey(new Date());
+  const ativos = list.filter(ch => challengeEndDate(ch) >= hoje);
+  const concluidos = list.filter(ch => challengeEndDate(ch) < hoje);
+  ativos.sort((a, b) => b.startDate.localeCompare(a.startDate));
+  concluidos.sort((a, b) => b.startDate.localeCompare(a.startDate));
+  const ordenados = ativos.concat(concluidos);
+
+  let html = '';
+  for (const ch of ordenados) {
+    const done = countChallengeProgress(ch);
+    const percent = Math.min(100, (done / ch.days) * 100);
+    const completo = done >= ch.days;
+    const terminou = challengeEndDate(ch) < hoje;
+    html += `<div class="cal-challenge-item${completo ? ' done' : ''}" data-id="${ch.id}">`;
+    html += '<div class="cal-challenge-top">';
+    html += `<span class="cal-challenge-name">${escapeHtml(ch.name)}</span>`;
+    html += `<span class="cal-challenge-progress-label">${done} de ${ch.days} dias</span>`;
+    html += '</div>';
+    html += '<div class="cal-challenge-bar">';
+    html += `<div class="cal-challenge-bar-fill" style="width: ${percent}%"></div>`;
+    html += '</div>';
+    html += '<div class="cal-challenge-bottom">';
+    html += `<span class="cal-challenge-period">${formatChallengePeriodBR(ch)}${terminou && !completo ? ' · encerrado' : ''}</span>`;
+    html += `<button class="cal-challenge-del-btn" data-del="${ch.id}">remover</button>`;
+    html += '</div>';
+    html += '</div>';
+  }
+  container.innerHTML = html;
+
+  // handlers de remover
+  container.querySelectorAll('[data-del]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.del;
+      removeChallenge(id);
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function openChallengeModal() {
+  // limpa e pré-preenche com data de hoje
+  const nameInput = document.getElementById('challengeNameInput');
+  const startInput = document.getElementById('challengeStartInput');
+  const daysInput = document.getElementById('challengeDaysInput');
+  if (nameInput) nameInput.value = '';
+  if (startInput) startInput.value = dateToKey(new Date());
+  if (daysInput) daysInput.value = '';
+  document.getElementById('challengeModal').classList.add('active');
+  if (nameInput) setTimeout(() => nameInput.focus(), 100);
+}
+
+function applyChallengePreset(preset) {
+  const nameInput = document.getElementById('challengeNameInput');
+  const daysInput = document.getElementById('challengeDaysInput');
+  if (preset === 100) {
+    if (nameInput) nameInput.value = '100 dias de Daimoku';
+    if (daysInput) daysInput.value = 100;
+  } else if (preset === 13) {
+    if (nameInput) nameInput.value = 'A Ida a Kamakura';
+    if (daysInput) daysInput.value = 13;
+  }
+}
+
+function confirmNewChallenge() {
+  const nameInput = document.getElementById('challengeNameInput');
+  const startInput = document.getElementById('challengeStartInput');
+  const daysInput = document.getElementById('challengeDaysInput');
+  const name = (nameInput.value || '').trim() || 'Meu desafio';
+  const startDate = startInput.value || dateToKey(new Date());
+  const days = parseInt(daysInput.value, 10);
+  if (isNaN(days) || days < 1) {
+    daysInput.focus();
+    return;
+  }
+  const list = loadChallenges();
+  list.push({
+    id: 'ch-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+    name,
+    startDate,
+    days,
+    createdAt: new Date().toISOString()
+  });
+  saveChallenges(list);
+  closeModal('challengeModal');
+  renderChallenges();
+  renderCalendario();
+}
+
+function removeChallenge(id) {
+  const list = loadChallenges();
+  const filtered = list.filter(ch => ch.id !== id);
+  saveChallenges(filtered);
+  renderChallenges();
+  renderCalendario();
+}
+
 // ===== Aba Calendário =====
 let calViewDate = new Date();
 calViewDate.setDate(1);
@@ -2439,10 +2895,14 @@ function renderCalendario() {
     const qtd = counts[key] || 0;
     const isToday = key === hojeKey;
     const isFuture = data > hoje;
+    const chBounds = challengeBoundaries(key);
 
     let classes = 'cal-day';
     if (isFuture) classes += ' future';
     if (isToday) classes += ' today';
+    if (chBounds.anyIn) classes += ' in-challenge';
+    if (chBounds.isStart) classes += ' challenge-start';
+    if (chBounds.isEnd) classes += ' challenge-end';
 
     html += `<div class="${classes}">`;
     html += `<span class="cal-day-num">${d}</span>`;
@@ -2747,7 +3207,7 @@ function switchTab(tabId) {
     if (panel && panel.dataset.storage) updateHeader(panel);
   }
   if (tabId === 'calendario') {
-    try { renderCalendario(); } catch (e) {}
+    try { renderCalendario(); renderChallenges(); } catch (e) {}
   }
   try { localStorage.setItem('active-tab', tabId); } catch (e) {}
 }
@@ -3439,12 +3899,24 @@ function init() {
 
   // === Aba Calendário: handlers e render inicial ===
   renderCalendario();
+  renderChallenges();
   const calPrev = document.getElementById('calPrevBtn');
   const calNext = document.getElementById('calNextBtn');
   const calMark = document.getElementById('calMarkBtn');
   if (calPrev) calPrev.addEventListener('click', () => changeCalMonth(-1));
   if (calNext) calNext.addEventListener('click', () => changeCalMonth(1));
   if (calMark) calMark.addEventListener('click', markDaimokuFromCalendar);
+
+  const addChBtn = document.getElementById('calAddChallengeBtn');
+  if (addChBtn) addChBtn.addEventListener('click', openChallengeModal);
+  const chConfirmBtn = document.getElementById('challengeConfirmBtn');
+  if (chConfirmBtn) chConfirmBtn.addEventListener('click', confirmNewChallenge);
+  document.querySelectorAll('.challenge-preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = parseInt(btn.dataset.preset, 10);
+      applyChallengePreset(preset);
+    });
+  });
 
   setupTimer();
 
