@@ -854,6 +854,165 @@
     box-shadow: inset 3px 0 0 0 #5B3A2A;
   }
 
+  /* Aba Calendário */
+  .cal-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 32px 20px 24px;
+  }
+  .cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .cal-nav-btn {
+    background: none;
+    border: 1px solid #8A7B5E;
+    color: #2C2419;
+    font-size: 24px;
+    line-height: 1;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-family: serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .cal-nav-btn:hover { background: rgba(184, 174, 154, 0.2); }
+  .cal-month-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: #2C2419;
+    font-weight: 500;
+  }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .cal-weekdays span {
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7E63;
+    font-weight: 500;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+  .cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #2C2419;
+    border: 1px solid transparent;
+    position: relative;
+    padding-top: 6px;
+  }
+  .cal-day.empty { visibility: hidden; }
+  .cal-day.future { color: #C8BCA3; }
+  .cal-day.today {
+    border-color: #5B3A2A;
+    font-weight: 700;
+  }
+  .cal-day-num {
+    line-height: 1;
+  }
+  .cal-day-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2C2419;
+    display: block;
+  }
+  .cal-day-dot.hidden {
+    visibility: hidden;
+  }
+  .cal-day-count {
+    position: absolute;
+    bottom: 2px;
+    right: 4px;
+    font-size: 9px;
+    font-family: 'Manrope', sans-serif;
+    color: #8A7E63;
+    font-weight: 500;
+  }
+  .cal-today-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 20px;
+  }
+  .cal-today-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    line-height: 1;
+    color: #2C2419;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .cal-today-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7E63;
+  }
+  .cal-mark-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    background: #2C2419;
+    color: #F2EBDA;
+    border: none;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 150ms ease, transform 100ms ease;
+  }
+  .cal-mark-btn:hover { background: #1F1B16; }
+  .cal-mark-btn:active { transform: scale(0.98); }
+
+  /* Modo escuro do calendário */
+  body.dark .cal-nav-btn {
+    border-color: #4A4640;
+    color: #E6DED4;
+  }
+  body.dark .cal-nav-btn:hover { background: rgba(230, 222, 212, 0.1); }
+  body.dark .cal-month-label { color: #E6DED4; }
+  body.dark .cal-weekdays span { color: #8B847C; }
+  body.dark .cal-day { color: #E6DED4; }
+  body.dark .cal-day.future { color: #4A4640; }
+  body.dark .cal-day.today { border-color: #E6DED4; }
+  body.dark .cal-day-dot { background: #E6DED4; }
+  body.dark .cal-day-count { color: #8B847C; }
+  body.dark .cal-today-count { color: #E6DED4; }
+  body.dark .cal-today-label { color: #8B847C; }
+  body.dark .cal-mark-btn {
+    background: #E6DED4;
+    color: #000;
+  }
+  body.dark .cal-mark-btn:hover { background: #F2EBDA; }
+
   /* Modal de relatório */
   .modal-report { max-width: 440px; }
   .report-totals {
@@ -1230,7 +1389,8 @@
 
 <nav class="tabs">
   <div class="tabs-inner">
-    <button class="tab active" data-tab="daimoku">Daimoku</button>
+    <button class="tab active" data-tab="calendario">Calendário</button>
+    <button class="tab" data-tab="daimoku">Daimoku</button>
     <button class="tab" data-tab="estudo">Estudo e Leitura</button>
     <button class="tab" data-tab="timer">Timer</button>
     <button class="tab" data-tab="audio">Áudio</button>
@@ -1244,7 +1404,26 @@
   <button class="sync-bar-btn" id="syncEditBtn">alterar</button>
 </div>
 
-<div class="panel active" id="panel-daimoku" data-total="7500" data-columns="25" data-storage="daimoku-v1" data-label-base="prática" data-title="Contador de Daimoku">
+<div class="panel active" id="panel-calendario">
+  <div class="cal-wrap">
+    <div class="cal-header">
+      <button class="cal-nav-btn" id="calPrevBtn" aria-label="Mês anterior">‹</button>
+      <span class="cal-month-label" id="calMonthLabel">Novembro 2026</span>
+      <button class="cal-nav-btn" id="calNextBtn" aria-label="Próximo mês">›</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-today-info" id="calTodayInfo">
+      <span class="cal-today-count" id="calTodayCount">0</span>
+      <span class="cal-today-label">daimokus hoje</span>
+    </div>
+    <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-daimoku" data-total="7500" data-columns="25" data-storage="daimoku-v1" data-label-base="prática" data-title="Contador de Daimoku">
   <div class="subheader">
     <div class="subheader-inner">
       <div class="title-row">
@@ -1838,6 +2017,9 @@ function subscribeCloud(storageKey) {
         const panel = document.querySelector(`[data-storage="${storageKey}"]`);
         if (panel) updateHeader(panel);
       }
+      if (storageKey === 'daimoku-v1' && (changedChecked || changedDays)) {
+        try { renderCalendario(); } catch (e) {}
+      }
       initialSyncDone[storageKey] = true;
     }, (err) => {
       console.error('erro de subscrição', err);
@@ -2021,6 +2203,7 @@ function toggleCircle(index) {
   updateHeader(panel);
   persistChange(storageKey);
   flashStatus('salvo');
+  if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
 }
 
 function markNext() {
@@ -2053,6 +2236,7 @@ function markNext() {
       updateHeader(panel);
       persistChange(storageKey);
       flashStatus('salvo');
+      if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
 
       // se acabou de completar a folha, oferece automaticamente a nova folha
       if (set.size >= total) {
@@ -2080,6 +2264,7 @@ function undoLast() {
   updateHeader(panel);
   persistChange(storageKey);
   flashStatus('salvo');
+  if (storageKey === 'daimoku-v1') { try { renderCalendario(); } catch (e) {} }
 }
 
 function openResetModal() {
@@ -2205,6 +2390,109 @@ function renderReport() {
     html += '</div>';
   }
   document.getElementById('reportCalendar').innerHTML = html;
+}
+
+// ===== Aba Calendário =====
+let calViewDate = new Date();
+calViewDate.setDate(1);
+
+function changeCalMonth(delta) {
+  calViewDate.setMonth(calViewDate.getMonth() + delta);
+  renderCalendario();
+}
+
+function renderCalendario() {
+  const storageKey = 'daimoku-v1';
+  const counts = loadDailyCounts(storageKey);
+  const days = loadDays(storageKey);
+
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const hojeKey = dateToKey(hoje);
+
+  // Contagem de hoje em destaque
+  const totalHoje = counts[hojeKey] || 0;
+  const elHoje = document.getElementById('calTodayCount');
+  if (elHoje) elHoje.textContent = totalHoje.toLocaleString('pt-BR');
+
+  // Label do mês
+  const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+                 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+  const mesLabel = meses[calViewDate.getMonth()] + ' ' + calViewDate.getFullYear();
+  const elLabel = document.getElementById('calMonthLabel');
+  if (elLabel) elLabel.textContent = mesLabel;
+
+  // Grid do calendário
+  const primeiroDia = new Date(calViewDate.getFullYear(), calViewDate.getMonth(), 1);
+  const ultimoDia = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 0);
+  const diasNoMes = ultimoDia.getDate();
+  const diaDaSemanaInicio = primeiroDia.getDay();
+
+  let html = '';
+  for (let i = 0; i < diaDaSemanaInicio; i++) {
+    html += '<div class="cal-day empty"></div>';
+  }
+  for (let d = 1; d <= diasNoMes; d++) {
+    const data = new Date(calViewDate.getFullYear(), calViewDate.getMonth(), d);
+    const key = dateToKey(data);
+    const praticou = days.has(key);
+    const qtd = counts[key] || 0;
+    const isToday = key === hojeKey;
+    const isFuture = data > hoje;
+
+    let classes = 'cal-day';
+    if (isFuture) classes += ' future';
+    if (isToday) classes += ' today';
+
+    html += `<div class="${classes}">`;
+    html += `<span class="cal-day-num">${d}</span>`;
+    html += `<span class="cal-day-dot${praticou ? '' : ' hidden'}"></span>`;
+    if (qtd > 0) html += `<span class="cal-day-count">${qtd}</span>`;
+    html += '</div>';
+  }
+  const elGrid = document.getElementById('calGrid');
+  if (elGrid) elGrid.innerHTML = html;
+}
+
+function markDaimokuFromCalendar() {
+  const storageKey = 'daimoku-v1';
+  const panel = document.getElementById('panel-daimoku');
+  if (!panel) return;
+  const total = parseInt(panel.dataset.total, 10) || 7500;
+  const set = state[storageKey];
+  if (!set) return;
+
+  // se a folha está completa, abre modal de nova folha
+  if (set.size >= total) {
+    // garante que a aba daimoku esteja ativa para o fluxo do modal funcionar
+    openNewSheetModal();
+    return;
+  }
+
+  // marca o próximo círculo disponível
+  for (let i = 0; i < total; i++) {
+    if (!set.has(i)) {
+      set.add(i);
+      registerToday(storageKey);
+      incrementDailyCount(storageKey, 1);
+
+      // atualiza visualmente o grid do painel daimoku (caso esteja renderizado)
+      const btn = panel.querySelector(`[data-index="${i}"]`);
+      if (btn) btn.classList.add('checked');
+      updateHeader(panel);
+      persistChange(storageKey);
+      flashStatus('salvo');
+
+      // atualiza a visualização do calendário
+      renderCalendario();
+
+      // se acabou de completar a folha, oferece nova folha
+      if (set.size >= total) {
+        setTimeout(() => openNewSheetModal(), 600);
+      }
+      return;
+    }
+  }
 }
 
 function openDaysModal() {
@@ -2446,16 +2734,20 @@ function switchTab(tabId) {
   document.querySelectorAll('.panel').forEach(p => {
     p.classList.toggle('active', p.id === 'panel-' + tabId);
   });
-  // esconde o footer dos contadores quando estiver no Timer
+  // esconde o footer dos contadores quando estiver no Timer, Áudio ou Calendário
   const footer = document.querySelector('.footer');
   if (footer) {
-    footer.style.display = tabId === 'timer' ? 'none' : '';
+    const esconderFooter = tabId === 'timer' || tabId === 'audio' || tabId === 'calendario';
+    footer.style.display = esconderFooter ? 'none' : '';
   }
   document.body.style.paddingBottom = tabId === 'timer' ? '20px' : '';
 
-  if (tabId !== 'timer') {
+  if (tabId === 'daimoku' || tabId === 'estudo') {
     const panel = getActivePanel();
-    if (panel) updateHeader(panel);
+    if (panel && panel.dataset.storage) updateHeader(panel);
+  }
+  if (tabId === 'calendario') {
+    try { renderCalendario(); } catch (e) {}
   }
   try { localStorage.setItem('active-tab', tabId); } catch (e) {}
 }
@@ -3138,12 +3430,21 @@ function init() {
     updateHeader(panel);
   });
 
-  let savedTab = 'daimoku';
+  let savedTab = 'calendario';
   try {
     const t = localStorage.getItem('active-tab');
-    if (t === 'daimoku' || t === 'estudo' || t === 'timer' || t === 'audio') savedTab = t;
+    if (t === 'calendario' || t === 'daimoku' || t === 'estudo' || t === 'timer' || t === 'audio') savedTab = t;
   } catch (e) {}
   switchTab(savedTab);
+
+  // === Aba Calendário: handlers e render inicial ===
+  renderCalendario();
+  const calPrev = document.getElementById('calPrevBtn');
+  const calNext = document.getElementById('calNextBtn');
+  const calMark = document.getElementById('calMarkBtn');
+  if (calPrev) calPrev.addEventListener('click', () => changeCalMonth(-1));
+  if (calNext) calNext.addEventListener('click', () => changeCalMonth(1));
+  if (calMark) calMark.addEventListener('click', markDaimokuFromCalendar);
 
   setupTimer();
 
