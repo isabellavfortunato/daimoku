@@ -939,6 +939,22 @@
   .cal-day-dot.hidden {
     visibility: hidden;
   }
+  .cal-day.clickable {
+    cursor: pointer;
+    transition: background 150ms ease;
+  }
+  .cal-day.clickable:hover {
+    background: rgba(184, 174, 154, 0.25);
+  }
+  .cal-day.clickable:hover.in-challenge {
+    background: rgba(138, 123, 94, 0.3);
+  }
+  body.dark .cal-day.clickable:hover {
+    background: rgba(230, 222, 212, 0.1);
+  }
+  body.dark .cal-day.clickable:hover.in-challenge {
+    background: rgba(230, 222, 212, 0.14);
+  }
   .cal-day-count {
     position: absolute;
     bottom: 2px;
@@ -1163,6 +1179,131 @@
   body.dark .cal-challenge-del-btn:hover { color: #E6DED4; }
   body.dark .cal-challenge-item.done .cal-challenge-bar-fill { background: #CF94AD; }
   body.dark .cal-challenge-item.done .cal-challenge-name { color: #CF94AD; }
+
+  /* Modal de marcar retroativo */
+  .modal-retro { max-width: 420px; }
+  .retro-date {
+    margin: 0 0 18px 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #2C2419;
+  }
+  .retro-current {
+    text-align: center;
+    padding: 20px 10px;
+    border: 1px solid #D6CAB0;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .retro-current-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    line-height: 1;
+    color: #2C2419;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .retro-current-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7E63;
+  }
+  .retro-quick {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .retro-quick-btn {
+    background: #2C2419;
+    color: #F2EBDA;
+    border: none;
+    padding: 12px 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 150ms ease;
+  }
+  .retro-quick-btn:hover { background: #1F1B16; }
+  .retro-quick-btn:active { transform: scale(0.97); }
+  .retro-custom-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .retro-custom-label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #8A7E63;
+    font-weight: 600;
+  }
+  .retro-custom-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  .retro-custom-input-row .modal-input {
+    flex: 1;
+  }
+  .retro-add-btn {
+    background: #8A7B5E;
+    color: #F2EBDA;
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .retro-add-btn:hover { background: #5B3A2A; }
+  .retro-footer-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+  }
+  .retro-remove-btn {
+    background: none;
+    border: none;
+    color: #8A7E63;
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 4px 6px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .retro-remove-btn:hover { color: #5B3A2A; }
+  .retro-remove-btn.confirm { color: #8B2E2E; }
+  body.dark .retro-date { color: #E6DED4; }
+  body.dark .retro-current { border-color: #4A4640; }
+  body.dark .retro-current-value { color: #E6DED4; }
+  body.dark .retro-current-label { color: #8B847C; }
+  body.dark .retro-quick-btn {
+    background: #E6DED4;
+    color: #000;
+  }
+  body.dark .retro-quick-btn:hover { background: #F2EBDA; }
+  body.dark .retro-custom-label { color: #8B847C; }
+  body.dark .retro-add-btn {
+    background: #8B847C;
+    color: #000;
+  }
+  body.dark .retro-add-btn:hover { background: #E6DED4; }
+  body.dark .retro-remove-btn { color: #8B847C; }
+  body.dark .retro-remove-btn:hover { color: #E6DED4; }
+  body.dark .retro-remove-btn.confirm { color: #E08787; }
 
   /* Modal de novo desafio */
   .modal-challenge { max-width: 460px; }
@@ -1927,6 +2068,36 @@
   </div>
 </div>
 
+<div class="modal-backdrop" id="retroModal">
+  <div class="modal modal-retro">
+    <h2 id="retroTitle">Marcar daimoku</h2>
+    <p class="retro-date" id="retroDate">—</p>
+    <div class="retro-current">
+      <span class="retro-current-value" id="retroCurrent">0</span>
+      <span class="retro-current-label" id="retroCurrentLabel">daimokus registrados</span>
+    </div>
+    <div class="retro-quick">
+      <button class="retro-quick-btn" data-add="1">+1</button>
+      <button class="retro-quick-btn" data-add="10">+10</button>
+      <button class="retro-quick-btn" data-add="50">+50</button>
+      <button class="retro-quick-btn" data-add="100">+100</button>
+    </div>
+    <label class="retro-custom-row">
+      <span class="retro-custom-label">adicionar quantidade específica</span>
+      <div class="retro-custom-input-row">
+        <input type="number" class="modal-input" id="retroCustomInput" min="1" max="7500" placeholder="ex: 45">
+        <button class="retro-add-btn" id="retroAddBtn">adicionar</button>
+      </div>
+    </label>
+    <div class="retro-footer-row">
+      <button class="retro-remove-btn" id="retroRemoveBtn">zerar este dia</button>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeModal('retroModal')">fechar</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="challengeModal">
   <div class="modal modal-challenge">
     <h2>Novo desafio</h2>
@@ -2451,12 +2622,22 @@ function saveDailyCounts(storageKey, counts) {
   } catch (e) {}
 }
 
-function incrementDailyCount(storageKey, delta) {
+function incrementDailyCount(storageKey, delta, dateKey) {
   const counts = loadDailyCounts(storageKey);
-  const today = todayKey();
-  counts[today] = (counts[today] || 0) + delta;
-  if (counts[today] <= 0) delete counts[today];
+  const key = dateKey || todayKey();
+  counts[key] = (counts[key] || 0) + delta;
+  if (counts[key] <= 0) delete counts[key];
   saveDailyCounts(storageKey, counts);
+}
+
+function registerDay(storageKey, dateKey) {
+  const days = loadDays(storageKey);
+  if (!days.has(dateKey)) {
+    days.add(dateKey);
+    saveDays(storageKey, days);
+    return true;
+  }
+  return false;
 }
 
 function toggleCircle(index) {
@@ -2903,8 +3084,9 @@ function renderCalendario() {
     if (chBounds.anyIn) classes += ' in-challenge';
     if (chBounds.isStart) classes += ' challenge-start';
     if (chBounds.isEnd) classes += ' challenge-end';
+    if (!isFuture) classes += ' clickable';
 
-    html += `<div class="${classes}">`;
+    html += `<div class="${classes}" data-dkey="${key}"${isFuture ? '' : ' role="button" tabindex="0"'}>`;
     html += `<span class="cal-day-num">${d}</span>`;
     html += `<span class="cal-day-dot${praticou ? '' : ' hidden'}"></span>`;
     if (qtd > 0) html += `<span class="cal-day-count">${qtd}</span>`;
@@ -2945,6 +3127,7 @@ function markDaimokuFromCalendar() {
 
       // atualiza a visualização do calendário
       renderCalendario();
+      renderChallenges();
 
       // se acabou de completar a folha, oferece nova folha
       if (set.size >= total) {
@@ -2953,6 +3136,163 @@ function markDaimokuFromCalendar() {
       return;
     }
   }
+}
+
+// ===== Marcação retroativa =====
+let retroTargetDate = null;
+
+function formatDateBR(dateKey) {
+  const parts = dateKey.split('-');
+  const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  const diasSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira',
+                      'quinta-feira', 'sexta-feira', 'sábado'];
+  const meses = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
+                 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const diaSemana = diasSemana[d.getDay()];
+  const dia = d.getDate();
+  const mes = meses[d.getMonth()];
+  const ano = d.getFullYear();
+  return diaSemana.charAt(0).toUpperCase() + diaSemana.slice(1) +
+         ', ' + dia + ' de ' + mes + ' de ' + ano;
+}
+
+function openRetroModal(dateKey) {
+  retroTargetDate = dateKey;
+
+  const hojeKey = dateToKey(new Date());
+  const title = document.getElementById('retroTitle');
+  if (title) title.textContent = dateKey === hojeKey ? 'Marcar daimoku' : 'Marcar daimoku retroativo';
+
+  const dateEl = document.getElementById('retroDate');
+  if (dateEl) dateEl.textContent = formatDateBR(dateKey);
+
+  updateRetroCurrent();
+
+  const inp = document.getElementById('retroCustomInput');
+  if (inp) inp.value = '';
+
+  const rm = document.getElementById('retroRemoveBtn');
+  if (rm) {
+    rm.classList.remove('confirm');
+    rm.textContent = 'zerar este dia';
+    rm.dataset.ok = '';
+  }
+
+  document.getElementById('retroModal').classList.add('active');
+}
+
+function updateRetroCurrent() {
+  if (!retroTargetDate) return;
+  const counts = loadDailyCounts('daimoku-v1');
+  const qtd = counts[retroTargetDate] || 0;
+  const valEl = document.getElementById('retroCurrent');
+  if (valEl) valEl.textContent = qtd.toLocaleString('pt-BR');
+  const labelEl = document.getElementById('retroCurrentLabel');
+  if (labelEl) labelEl.textContent = qtd === 1 ? 'daimoku registrado' : 'daimokus registrados';
+}
+
+function addRetroDaimokus(quantidade) {
+  if (!retroTargetDate) return;
+  if (!quantidade || quantidade < 1) return;
+
+  const storageKey = 'daimoku-v1';
+  const panel = document.getElementById('panel-daimoku');
+  if (!panel) return;
+  const total = parseInt(panel.dataset.total, 10) || 7500;
+  const set = state[storageKey];
+  if (!set) return;
+
+  // quantos daimokus faltam na folha atual
+  const livres = total - set.size;
+  if (livres <= 0) {
+    openNewSheetModal();
+    return;
+  }
+  const marcar = Math.min(quantidade, livres);
+
+  // marca os próximos N círculos disponíveis
+  let marcados = 0;
+  for (let i = 0; i < total && marcados < marcar; i++) {
+    if (!set.has(i)) {
+      set.add(i);
+      const btn = panel.querySelector(`[data-index="${i}"]`);
+      if (btn) btn.classList.add('checked');
+      marcados++;
+    }
+  }
+
+  // registra na data informada
+  registerDay(storageKey, retroTargetDate);
+  incrementDailyCount(storageKey, marcar, retroTargetDate);
+
+  updateHeader(panel);
+  persistChange(storageKey);
+  flashStatus('salvo');
+
+  // atualiza visualizações
+  updateRetroCurrent();
+  renderCalendario();
+  renderChallenges();
+
+  // se completou a folha, oferece nova
+  if (set.size >= total) {
+    setTimeout(() => openNewSheetModal(), 600);
+  }
+}
+
+function zerarDiaRetroativo() {
+  if (!retroTargetDate) return;
+  const storageKey = 'daimoku-v1';
+  const counts = loadDailyCounts('daimoku-v1');
+  const qtd = counts[retroTargetDate] || 0;
+  if (qtd <= 0) {
+    // nada para zerar, mas remove o dia da lista de dias com prática
+    const days = loadDays(storageKey);
+    if (days.has(retroTargetDate)) {
+      days.delete(retroTargetDate);
+      saveDays(storageKey, days);
+    }
+    persistChange(storageKey);
+    updateRetroCurrent();
+    renderCalendario();
+    renderChallenges();
+    flashStatus('salvo');
+    return;
+  }
+
+  const panel = document.getElementById('panel-daimoku');
+  if (!panel) return;
+  const set = state[storageKey];
+  if (!set) return;
+
+  // desmarca os últimos N círculos (os de maior índice)
+  const indices = Array.from(set).sort((a, b) => b - a);
+  let removidos = 0;
+  for (let i = 0; i < indices.length && removidos < qtd; i++) {
+    const idx = indices[i];
+    set.delete(idx);
+    const btn = panel.querySelector(`[data-index="${idx}"]`);
+    if (btn) btn.classList.remove('checked');
+    removidos++;
+  }
+
+  // zera a contagem daquele dia
+  incrementDailyCount(storageKey, -qtd, retroTargetDate);
+
+  // remove o dia da lista de dias com prática
+  const days = loadDays(storageKey);
+  if (days.has(retroTargetDate)) {
+    days.delete(retroTargetDate);
+    saveDays(storageKey, days);
+  }
+
+  updateHeader(panel);
+  persistChange(storageKey);
+  flashStatus('salvo');
+
+  updateRetroCurrent();
+  renderCalendario();
+  renderChallenges();
 }
 
 function openDaysModal() {
@@ -3906,6 +4246,60 @@ function init() {
   if (calPrev) calPrev.addEventListener('click', () => changeCalMonth(-1));
   if (calNext) calNext.addEventListener('click', () => changeCalMonth(1));
   if (calMark) calMark.addEventListener('click', markDaimokuFromCalendar);
+
+  // Delegação de clique nas células do calendário para abrir marcação retroativa
+  const calGrid = document.getElementById('calGrid');
+  if (calGrid) {
+    calGrid.addEventListener('click', (e) => {
+      const cell = e.target.closest('.cal-day.clickable[data-dkey]');
+      if (!cell) return;
+      const dkey = cell.dataset.dkey;
+      if (dkey) openRetroModal(dkey);
+    });
+    calGrid.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const cell = e.target.closest('.cal-day.clickable[data-dkey]');
+      if (!cell) return;
+      e.preventDefault();
+      const dkey = cell.dataset.dkey;
+      if (dkey) openRetroModal(dkey);
+    });
+  }
+
+  // Botões do modal retroativo
+  document.querySelectorAll('.retro-quick-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const qtd = parseInt(btn.dataset.add, 10);
+      if (!isNaN(qtd)) addRetroDaimokus(qtd);
+    });
+  });
+  const retroAdd = document.getElementById('retroAddBtn');
+  if (retroAdd) retroAdd.addEventListener('click', () => {
+    const inp = document.getElementById('retroCustomInput');
+    const qtd = parseInt(inp.value, 10);
+    if (!isNaN(qtd) && qtd > 0) {
+      addRetroDaimokus(qtd);
+      inp.value = '';
+    }
+  });
+  const retroRemove = document.getElementById('retroRemoveBtn');
+  if (retroRemove) retroRemove.addEventListener('click', () => {
+    if (retroRemove.dataset.ok !== '1') {
+      retroRemove.dataset.ok = '1';
+      retroRemove.classList.add('confirm');
+      retroRemove.textContent = 'confirmar';
+      setTimeout(() => {
+        retroRemove.dataset.ok = '';
+        retroRemove.classList.remove('confirm');
+        retroRemove.textContent = 'zerar este dia';
+      }, 4000);
+      return;
+    }
+    retroRemove.dataset.ok = '';
+    retroRemove.classList.remove('confirm');
+    retroRemove.textContent = 'zerar este dia';
+    zerarDiaRetroativo();
+  });
 
   const addChBtn = document.getElementById('calAddChallengeBtn');
   if (addChBtn) addChBtn.addEventListener('click', openChallengeModal);
