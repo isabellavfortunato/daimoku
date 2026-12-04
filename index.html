@@ -1916,7 +1916,7 @@
       <div class="mantra-speed-buttons">
         <button class="mantra-speed-btn" data-speed="0.75">0,75x</button>
         <button class="mantra-speed-btn" data-speed="1">1x</button>
-        <button class="mantra-speed-btn" data-speed="1.15">1,15x</button>
+        <button class="mantra-speed-btn" data-speed="1.1">1,10x</button>
       </div>
     </div>
     <div class="timer-controls" id="timerControls" style="display: none;">
@@ -3971,7 +3971,7 @@ function setupMantraLoop() {
 function getMantraSpeed() {
   try {
     const v = parseFloat(localStorage.getItem('mantra-speed'));
-    if (v === 0.75 || v === 1 || v === 1.15) return v;
+    if (v === 0.75 || v === 1 || v === 1.1) return v;
   } catch (e) {}
   return 1;
 }
