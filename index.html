@@ -496,6 +496,52 @@
     color: #8A7E63;
   }
 
+  .prayer-select-row {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    margin-bottom: 4px;
+  }
+  .prayer-select-buttons {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .prayer-select-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: #2C2419;
+    background: transparent;
+    border: 1px solid #B8AE9A;
+    border-radius: 999px;
+    padding: 8px 24px;
+    cursor: pointer;
+    transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .prayer-select-btn:hover {
+    background: rgba(184, 174, 154, 0.2);
+  }
+  .prayer-select-btn.active {
+    background: #2C2419;
+    border-color: #2C2419;
+    color: #F2EBDA;
+  }
+  body.dark .prayer-select-btn {
+    color: #E6DED4;
+    border-color: #4A4640;
+  }
+  body.dark .prayer-select-btn:hover {
+    background: rgba(230, 222, 212, 0.08);
+  }
+  body.dark .prayer-select-btn.active {
+    background: #E6DED4;
+    border-color: #E6DED4;
+    color: #000;
+  }
+
   .mantra-speed-row {
     display: flex;
     flex-direction: column;
@@ -1851,8 +1897,7 @@
   <div class="tabs-inner">
     <button class="tab active" data-tab="calendario">Calendário</button>
     <button class="tab" data-tab="daimoku">Daimoku</button>
-    <button class="tab" data-tab="timer">Timer</button>
-    <button class="tab" data-tab="audio">Áudio</button>
+    <button class="tab" data-tab="timer">Orações</button>
   </div>
 </nav>
 
@@ -2006,11 +2051,17 @@
       <button class="timer-option" data-minutes="10">10 minutos</button>
       <button class="timer-option" data-minutes="15">15 minutos</button>
       <button class="timer-option" data-minutes="30">30 minutos</button>
-      <button class="timer-option" data-minutes="60">60 minutos</button>
       <button class="timer-option timer-option-custom" id="timerCustomBtn">personalizar</button>
     </div>
+    <div class="prayer-select-row">
+      <span class="mantra-speed-label">oração que acompanha o timer</span>
+      <div class="prayer-select-buttons">
+        <button class="prayer-select-btn active" data-prayer="daimoku">Daimoku</button>
+        <button class="prayer-select-btn" data-prayer="gongyo">Gongyo</button>
+      </div>
+    </div>
     <div class="mantra-speed-row" id="mantraSpeedRow">
-      <span class="mantra-speed-label">velocidade do mantra</span>
+      <span class="mantra-speed-label">velocidade da oração</span>
       <div class="mantra-speed-buttons">
         <button class="mantra-speed-btn" data-speed="0.8">0,80x</button>
         <button class="mantra-speed-btn" data-speed="1">1x</button>
@@ -2024,48 +2075,23 @@
   </div>
 </div>
 
-<div class="panel" id="panel-audio">
-  <div class="header">
-    <div class="title-row">
-      <h1 class="title">Áudio</h1>
-    </div>
-  </div>
-  <main class="audio-main">
-    <p class="audio-intro">Toque play em uma das opções abaixo para acompanhar sua prática.</p>
-    <div class="audio-card">
-      <h2 class="audio-card-title">Daimoku</h2>
-      <div class="audio-player-frame">
-        <iframe src="https://www.youtube.com/embed/wFfkQY4ldxk"
-                title="Daimoku"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
-      </div>
-    </div>
-    <div class="audio-card">
-      <h2 class="audio-card-title">Gongyo</h2>
-      <div class="audio-player-frame">
-        <iframe src="https://www.youtube.com/embed/MAcNybWeOaY"
-                title="Gongyo"
-                frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowfullscreen></iframe>
-      </div>
-    </div>
-  </main>
-</div>
-
 <audio id="gongoAudio" preload="auto" playsinline>
   <source src="gongo.mp3" type="audio/mpeg">
 </audio>
 <audio id="beepAudio" preload="auto" playsinline>
   <source src="beep.mp3" type="audio/mpeg">
 </audio>
-<audio id="mantraAudio" preload="auto" playsinline>
-  <source src="mantra.mp3" type="audio/mpeg">
+<audio id="daimokuAudio" preload="auto" playsinline>
+  <source src="daimoku.mp3" type="audio/mpeg">
 </audio>
-<audio id="mantraAudio2" preload="auto" playsinline>
-  <source src="mantra.mp3" type="audio/mpeg">
+<audio id="daimokuAudio2" preload="auto" playsinline>
+  <source src="daimoku.mp3" type="audio/mpeg">
+</audio>
+<audio id="gongyoAudio" preload="auto" playsinline>
+  <source src="gongyo.mp3" type="audio/mpeg">
+</audio>
+<audio id="gongyoAudio2" preload="auto" playsinline>
+  <source src="gongyo.mp3" type="audio/mpeg">
 </audio>
 <audio id="silenceAudio" preload="auto" playsinline>
   <source src="silence.mp3" type="audio/mpeg">
@@ -3676,7 +3702,7 @@ function switchTab(tabId) {
   // esconde o footer dos contadores quando estiver no Timer, Áudio ou Calendário
   const footer = document.querySelector('.footer');
   if (footer) {
-    const esconderFooter = tabId === 'timer' || tabId === 'audio' || tabId === 'calendario';
+    const esconderFooter = tabId === 'timer' || tabId === 'calendario';
     footer.style.display = esconderFooter ? 'none' : '';
   }
   document.body.style.paddingBottom = tabId === 'timer' ? '20px' : '';
@@ -3825,7 +3851,7 @@ function playBeep() {
 
 function duckMantra(targetVolume) {
   const vols = {};
-  ['mantraAudio', 'mantraAudio2'].forEach(id => {
+  allPrayerElementIds().forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       vols[id] = el.volume;
@@ -3837,7 +3863,7 @@ function duckMantra(targetVolume) {
 
 function restoreMantra(vols) {
   if (!vols) return;
-  ['mantraAudio', 'mantraAudio2'].forEach(id => {
+  allPrayerElementIds().forEach(id => {
     const el = document.getElementById(id);
     if (el && vols[id] !== undefined) {
       try { el.volume = vols[id]; } catch (e) {}
@@ -3927,8 +3953,8 @@ function ensureAudioCtx() {
 
 function playGong() {
   try {
-    // silencia o mantra para o gongo ter destaque total
-    ['mantraAudio', 'mantraAudio2'].forEach(id => {
+    // silencia as orações para o gongo ter destaque total
+    allPrayerElementIds().forEach(id => {
       const el = document.getElementById(id);
       if (el) try { el.volume = 0; } catch (e) {}
     });
@@ -3992,21 +4018,25 @@ function startTimerMs(totalMs) {
   Timer.showElapsed = showElapsedPref;
   Timer.beepsMarked = new Set();
 
-  // o mantra toca sempre que o timer começa
-  const mantraEnabled = true;
+  // a oração escolhida toca sempre que o timer começa
+  const activePair = prayerElementIds();
+  const prayerMainId = activePair[0];
 
   // destrava cada áudio individualmente durante o gesto do usuário.
   // no iOS Safari, cada elemento <audio> precisa receber um play() pelo menos
   // uma vez durante um gesto para poder tocar depois em outros momentos.
-  // Estratégia: se o mantra estiver ligado, os dois elementos de mantra são
-  // destravados e o mantraAudio é tocado de verdade. Os outros (gongo, beep e
-  // mantraAudio2) ficam silenciados até serem usados.
-  ['gongoAudio', 'beepAudio', 'mantraAudio', 'mantraAudio2'].forEach(id => {
+  // O primeiro elemento do par ativo é tocado de verdade. Os outros (gongo,
+  // beep, o segundo do par ativo e os dois elementos da outra oração) ficam
+  // silenciados até serem usados.
+  const allAudios = ['gongoAudio', 'beepAudio'].concat(allPrayerElementIds());
+  allAudios.forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
 
-    // caso especial: mantraAudio ligado, toca de verdade agora
-    if (id === 'mantraAudio' && mantraEnabled) {
+    const isPrayer = allPrayerElementIds().indexOf(id) !== -1;
+
+    // caso especial: primeiro elemento do par ativo, toca de verdade
+    if (id === prayerMainId) {
       try {
         setupMantraLoop();
         mantraActiveEl = 1;
@@ -4029,14 +4059,14 @@ function startTimerMs(totalMs) {
           el.pause();
           el.currentTime = 0;
           el.muted = false;
-          el.volume = (id === 'mantraAudio' || id === 'mantraAudio2') ? 0.55 : 1.0;
+          el.volume = isPrayer ? 0.55 : 1.0;
         }).catch(() => {
           el.muted = false;
-          el.volume = (id === 'mantraAudio' || id === 'mantraAudio2') ? 0.55 : 1.0;
+          el.volume = isPrayer ? 0.55 : 1.0;
         });
       } else {
         el.muted = false;
-        el.volume = (id === 'mantraAudio' || id === 'mantraAudio2') ? 0.55 : 1.0;
+        el.volume = isPrayer ? 0.55 : 1.0;
       }
     } catch (e) {}
   });
@@ -4067,16 +4097,51 @@ let mantraLoopHandler1 = null;
 let mantraLoopHandler2 = null;
 let mantraActiveEl = 1;
 
+// === Seleção de oração (daimoku ou gongyo) ===
+function getActivePrayer() {
+  try {
+    const v = localStorage.getItem('active-prayer');
+    if (v === 'daimoku' || v === 'gongyo') return v;
+  } catch (e) {}
+  return 'daimoku';
+}
+
+function setActivePrayer(prayer) {
+  try { localStorage.setItem('active-prayer', prayer); } catch (e) {}
+  updatePrayerSelectButtons(prayer);
+}
+
+function updatePrayerSelectButtons(prayer) {
+  document.querySelectorAll('.prayer-select-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.prayer === prayer);
+  });
+}
+
+function prayerElementIds() {
+  const prayer = getActivePrayer();
+  if (prayer === 'gongyo') return ['gongyoAudio', 'gongyoAudio2'];
+  return ['daimokuAudio', 'daimokuAudio2'];
+}
+
+function allPrayerElementIds() {
+  return ['daimokuAudio', 'daimokuAudio2', 'gongyoAudio', 'gongyoAudio2'];
+}
+
 function setupMantraLoop() {
-  const el1 = document.getElementById('mantraAudio');
-  const el2 = document.getElementById('mantraAudio2');
+  const ids = prayerElementIds();
+  const el1 = document.getElementById(ids[0]);
+  const el2 = document.getElementById(ids[1]);
   if (!el1 || !el2) return;
 
-  // remove handlers antigos se existirem
-  if (mantraLoopHandler1) el1.removeEventListener('timeupdate', mantraLoopHandler1);
-  if (mantraLoopHandler2) el2.removeEventListener('timeupdate', mantraLoopHandler2);
+  // remove handlers antigos de todos os pares
+  allPrayerElementIds().forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el._mantraHandler) {
+      el.removeEventListener('timeupdate', el._mantraHandler);
+      el._mantraHandler = null;
+    }
+  });
 
-  // handler que dispara o segundo elemento pouco antes do primeiro terminar
   mantraLoopHandler1 = function() {
     if (!el1.duration || isNaN(el1.duration)) return;
     if (mantraActiveEl !== 1) return;
@@ -4104,9 +4169,11 @@ function setupMantraLoop() {
 
   el1.addEventListener('timeupdate', mantraLoopHandler1);
   el2.addEventListener('timeupdate', mantraLoopHandler2);
+  el1._mantraHandler = mantraLoopHandler1;
+  el2._mantraHandler = mantraLoopHandler2;
 }
 
-// === Velocidade do mantra ===
+// === Velocidade da oração ===
 function getMantraSpeed() {
   try {
     const v = parseFloat(localStorage.getItem('mantra-speed'));
@@ -4116,7 +4183,7 @@ function getMantraSpeed() {
 }
 
 function applyMantraSpeed(speed) {
-  ['mantraAudio', 'mantraAudio2'].forEach(id => {
+  allPrayerElementIds().forEach(id => {
     const el = document.getElementById(id);
     if (el) try { el.playbackRate = speed; } catch (e) {}
   });
@@ -4136,7 +4203,8 @@ function updateMantraSpeedButtons(speed) {
 }
 
 function startMantraIfEnabled() {
-  const el1 = document.getElementById('mantraAudio');
+  const ids = prayerElementIds();
+  const el1 = document.getElementById(ids[0]);
   if (!el1) return;
   try {
     setupMantraLoop();
@@ -4151,14 +4219,15 @@ function startMantraIfEnabled() {
 }
 
 function pauseMantra() {
-  ['mantraAudio', 'mantraAudio2'].forEach(id => {
+  allPrayerElementIds().forEach(id => {
     const el = document.getElementById(id);
     if (el) try { el.pause(); } catch (e) {}
   });
 }
 
 function resumeMantraIfEnabled() {
-  const el = document.getElementById(mantraActiveEl === 1 ? 'mantraAudio' : 'mantraAudio2');
+  const ids = prayerElementIds();
+  const el = document.getElementById(mantraActiveEl === 1 ? ids[0] : ids[1]);
   if (!el) return;
   try {
     const p = el.play();
@@ -4167,7 +4236,7 @@ function resumeMantraIfEnabled() {
 }
 
 function stopMantra() {
-  ['mantraAudio', 'mantraAudio2'].forEach(id => {
+  allPrayerElementIds().forEach(id => {
     const el = document.getElementById(id);
     if (el) {
       try {
@@ -4306,7 +4375,7 @@ function setupTimer() {
     });
   });
 
-  // botões de velocidade do mantra
+  // botões de velocidade da oração
   document.querySelectorAll('.mantra-speed-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const speed = parseFloat(btn.dataset.speed);
@@ -4314,6 +4383,23 @@ function setupTimer() {
     });
   });
   updateMantraSpeedButtons(getMantraSpeed());
+
+  // botões de escolha da oração (daimoku / gongyo)
+  document.querySelectorAll('.prayer-select-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const prayer = btn.dataset.prayer;
+      if (prayer === 'daimoku' || prayer === 'gongyo') {
+        const wasRunning = Timer.state === 'running';
+        const wasPaused = Timer.state === 'paused';
+        // se o timer está rodando, para a oração atual antes de trocar
+        if (wasRunning || wasPaused) stopMantra();
+        setActivePrayer(prayer);
+        // se estava rodando, inicia a nova oração
+        if (wasRunning) startMantraIfEnabled();
+      }
+    });
+  });
+  updatePrayerSelectButtons(getActivePrayer());
 
   // clicar no display alterna entre tempo restante e tempo decorrido
   document.getElementById('timerDisplay').addEventListener('click', toggleTimerDisplay);
@@ -4372,8 +4458,8 @@ function init() {
   let savedTab = 'calendario';
   try {
     const t = localStorage.getItem('active-tab');
-    if (t === 'calendario' || t === 'daimoku' || t === 'timer' || t === 'audio') savedTab = t;
-    // 'estudo' foi removido da navegação; cai de volta para o calendário
+    if (t === 'calendario' || t === 'daimoku' || t === 'timer') savedTab = t;
+    // 'estudo' e 'audio' foram removidos da navegação; caem de volta para o calendário
   } catch (e) {}
   switchTab(savedTab);
 
