@@ -929,12 +929,25 @@
   .cal-day-num {
     line-height: 1;
   }
+  .cal-day-dots {
+    display: flex;
+    gap: 3px;
+    align-items: center;
+    justify-content: center;
+    height: 6px;
+  }
   .cal-day-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
     background: #2C2419;
     display: block;
+  }
+  .cal-day-dot.estudo {
+    background: #A63B2A;
+  }
+  body.dark .cal-day-dot.estudo {
+    background: #E08787;
   }
   .cal-day-dot.hidden {
     visibility: hidden;
@@ -964,21 +977,29 @@
     color: #8A7E63;
     font-weight: 500;
   }
+  .cal-today-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
   .cal-today-info {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 4px;
-    margin-bottom: 20px;
   }
   .cal-today-count {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 54px;
+    font-size: 48px;
     line-height: 1;
     color: #2C2419;
     font-variant-numeric: tabular-nums;
     font-weight: 500;
+  }
+  .cal-today-info-estudo .cal-today-count {
+    color: #A63B2A;
   }
   .cal-today-label {
     font-family: 'Manrope', sans-serif;
@@ -987,18 +1008,23 @@
     text-transform: uppercase;
     color: #8A7E63;
   }
+  .cal-mark-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
   .cal-mark-btn {
     display: block;
     width: 100%;
-    max-width: 320px;
-    margin: 0 auto;
-    padding: 18px 24px;
+    padding: 18px 16px;
     background: #2C2419;
     color: #F2EBDA;
     border: none;
     font-family: 'Manrope', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.25em;
+    font-size: 12px;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     font-weight: 600;
     cursor: pointer;
@@ -1007,6 +1033,10 @@
   }
   .cal-mark-btn:hover { background: #1F1B16; }
   .cal-mark-btn:active { transform: scale(0.98); }
+  .cal-mark-btn-estudo {
+    background: #A63B2A;
+  }
+  .cal-mark-btn-estudo:hover { background: #8B2E2E; }
 
   /* Modo escuro do calendário */
   body.dark .cal-nav-btn {
@@ -1022,12 +1052,18 @@
   body.dark .cal-day-dot { background: #E6DED4; }
   body.dark .cal-day-count { color: #8B847C; }
   body.dark .cal-today-count { color: #E6DED4; }
+  body.dark .cal-today-info-estudo .cal-today-count { color: #E08787; }
   body.dark .cal-today-label { color: #8B847C; }
   body.dark .cal-mark-btn {
     background: #E6DED4;
     color: #000;
   }
   body.dark .cal-mark-btn:hover { background: #F2EBDA; }
+  body.dark .cal-mark-btn-estudo {
+    background: #E08787;
+    color: #000;
+  }
+  body.dark .cal-mark-btn-estudo:hover { background: #F0A0A0; }
 
   /* Dias de desafio no calendário */
   .cal-day.in-challenge {
@@ -1188,6 +1224,58 @@
     font-size: 20px;
     color: #2C2419;
   }
+  .retro-type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .retro-type-btn {
+    background: transparent;
+    border: 1px solid #D6CAB0;
+    color: #8A7E63;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 10px 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .retro-type-btn:hover {
+    background: rgba(184, 174, 154, 0.2);
+    color: #2C2419;
+  }
+  .retro-type-btn.active[data-type="daimoku"] {
+    background: #2C2419;
+    color: #F2EBDA;
+    border-color: #2C2419;
+  }
+  .retro-type-btn.active[data-type="estudo"] {
+    background: #A63B2A;
+    color: #F2EBDA;
+    border-color: #A63B2A;
+  }
+  body.dark .retro-type-btn {
+    border-color: #4A4640;
+    color: #8B847C;
+  }
+  body.dark .retro-type-btn:hover {
+    background: rgba(230, 222, 212, 0.08);
+    color: #E6DED4;
+  }
+  body.dark .retro-type-btn.active[data-type="daimoku"] {
+    background: #E6DED4;
+    color: #000;
+    border-color: #E6DED4;
+  }
+  body.dark .retro-type-btn.active[data-type="estudo"] {
+    background: #E08787;
+    color: #000;
+    border-color: #E08787;
+  }
   .retro-current {
     text-align: center;
     padding: 20px 10px;
@@ -1197,6 +1285,8 @@
     flex-direction: column;
     gap: 4px;
   }
+  .retro-current.estudo .retro-current-value { color: #A63B2A; }
+  body.dark .retro-current.estudo .retro-current-value { color: #E08787; }
   .retro-current-value {
     font-family: 'Cormorant Garamond', serif;
     font-size: 42px;
@@ -1761,7 +1851,6 @@
   <div class="tabs-inner">
     <button class="tab active" data-tab="calendario">Calendário</button>
     <button class="tab" data-tab="daimoku">Daimoku</button>
-    <button class="tab" data-tab="estudo">Estudo e Leitura</button>
     <button class="tab" data-tab="timer">Timer</button>
     <button class="tab" data-tab="audio">Áudio</button>
   </div>
@@ -1785,11 +1874,20 @@
       <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
     </div>
     <div class="cal-grid" id="calGrid"></div>
-    <div class="cal-today-info" id="calTodayInfo">
-      <span class="cal-today-count" id="calTodayCount">0</span>
-      <span class="cal-today-label">daimokus hoje</span>
+    <div class="cal-today-info-row">
+      <div class="cal-today-info" id="calTodayInfo">
+        <span class="cal-today-count" id="calTodayCount">0</span>
+        <span class="cal-today-label">daimokus hoje</span>
+      </div>
+      <div class="cal-today-info cal-today-info-estudo" id="calTodayInfoEstudo">
+        <span class="cal-today-count" id="calTodayCountEstudo">0</span>
+        <span class="cal-today-label">estudos hoje</span>
+      </div>
     </div>
-    <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
+    <div class="cal-mark-row">
+      <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
+      <button class="cal-mark-btn cal-mark-btn-estudo" id="calMarkEstudoBtn">marcar estudo</button>
+    </div>
 
     <div class="cal-challenges" id="calChallenges">
       <div class="cal-challenges-header">
@@ -1914,7 +2012,7 @@
     <div class="mantra-speed-row" id="mantraSpeedRow">
       <span class="mantra-speed-label">velocidade do mantra</span>
       <div class="mantra-speed-buttons">
-        <button class="mantra-speed-btn" data-speed="0.75">0,75x</button>
+        <button class="mantra-speed-btn" data-speed="0.8">0,80x</button>
         <button class="mantra-speed-btn" data-speed="1">1x</button>
         <button class="mantra-speed-btn" data-speed="1.1">1,10x</button>
       </div>
@@ -2070,9 +2168,13 @@
 
 <div class="modal-backdrop" id="retroModal">
   <div class="modal modal-retro">
-    <h2 id="retroTitle">Marcar daimoku</h2>
+    <h2 id="retroTitle">Marcar</h2>
     <p class="retro-date" id="retroDate">—</p>
-    <div class="retro-current">
+    <div class="retro-type-selector">
+      <button class="retro-type-btn active" data-type="daimoku">Daimoku</button>
+      <button class="retro-type-btn" data-type="estudo">Estudo</button>
+    </div>
+    <div class="retro-current" id="retroCurrentBox">
       <span class="retro-current-value" id="retroCurrent">0</span>
       <span class="retro-current-label" id="retroCurrentLabel">daimokus registrados</span>
     </div>
@@ -3039,18 +3141,23 @@ function changeCalMonth(delta) {
 }
 
 function renderCalendario() {
-  const storageKey = 'daimoku-v1';
-  const counts = loadDailyCounts(storageKey);
-  const days = loadDays(storageKey);
+  const countsDaimoku = loadDailyCounts('daimoku-v1');
+  const daysDaimoku = loadDays('daimoku-v1');
+  const countsEstudo = loadDailyCounts('estudo-v1');
+  const daysEstudo = loadDays('estudo-v1');
 
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
   const hojeKey = dateToKey(hoje);
 
-  // Contagem de hoje em destaque
-  const totalHoje = counts[hojeKey] || 0;
+  // Contagens de hoje em destaque
+  const totalHojeDaimoku = countsDaimoku[hojeKey] || 0;
   const elHoje = document.getElementById('calTodayCount');
-  if (elHoje) elHoje.textContent = totalHoje.toLocaleString('pt-BR');
+  if (elHoje) elHoje.textContent = totalHojeDaimoku.toLocaleString('pt-BR');
+
+  const totalHojeEstudo = countsEstudo[hojeKey] || 0;
+  const elHojeEstudo = document.getElementById('calTodayCountEstudo');
+  if (elHojeEstudo) elHojeEstudo.textContent = totalHojeEstudo.toLocaleString('pt-BR');
 
   // Label do mês
   const meses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
@@ -3072,8 +3179,9 @@ function renderCalendario() {
   for (let d = 1; d <= diasNoMes; d++) {
     const data = new Date(calViewDate.getFullYear(), calViewDate.getMonth(), d);
     const key = dateToKey(data);
-    const praticou = days.has(key);
-    const qtd = counts[key] || 0;
+    const praticouDaimoku = daysDaimoku.has(key);
+    const praticouEstudo = daysEstudo.has(key);
+    const qtd = countsDaimoku[key] || 0;
     const isToday = key === hojeKey;
     const isFuture = data > hoje;
     const chBounds = challengeBoundaries(key);
@@ -3088,7 +3196,10 @@ function renderCalendario() {
 
     html += `<div class="${classes}" data-dkey="${key}"${isFuture ? '' : ' role="button" tabindex="0"'}>`;
     html += `<span class="cal-day-num">${d}</span>`;
-    html += `<span class="cal-day-dot${praticou ? '' : ' hidden'}"></span>`;
+    html += '<span class="cal-day-dots">';
+    if (praticouDaimoku) html += '<span class="cal-day-dot"></span>';
+    if (praticouEstudo) html += '<span class="cal-day-dot estudo"></span>';
+    html += '</span>';
     if (qtd > 0) html += `<span class="cal-day-count">${qtd}</span>`;
     html += '</div>';
   }
@@ -3097,17 +3208,25 @@ function renderCalendario() {
 }
 
 function markDaimokuFromCalendar() {
-  const storageKey = 'daimoku-v1';
-  const panel = document.getElementById('panel-daimoku');
+  markNextFromCalendar('daimoku-v1');
+}
+
+function markEstudoFromCalendar() {
+  markNextFromCalendar('estudo-v1');
+}
+
+function markNextFromCalendar(storageKey) {
+  const panelId = storageKey === 'daimoku-v1' ? 'panel-daimoku' : 'panel-estudo';
+  const panel = document.getElementById(panelId);
   if (!panel) return;
-  const total = parseInt(panel.dataset.total, 10) || 7500;
+  const total = parseInt(panel.dataset.total, 10) || (storageKey === 'daimoku-v1' ? 7500 : 1000);
   const set = state[storageKey];
   if (!set) return;
 
-  // se a folha está completa, abre modal de nova folha
+  // se a folha está completa e for daimoku, oferece nova folha
   if (set.size >= total) {
-    // garante que a aba daimoku esteja ativa para o fluxo do modal funcionar
-    openNewSheetModal();
+    if (storageKey === 'daimoku-v1') openNewSheetModal();
+    else flashStatus('folha de estudo completa');
     return;
   }
 
@@ -3118,19 +3237,17 @@ function markDaimokuFromCalendar() {
       registerToday(storageKey);
       incrementDailyCount(storageKey, 1);
 
-      // atualiza visualmente o grid do painel daimoku (caso esteja renderizado)
       const btn = panel.querySelector(`[data-index="${i}"]`);
       if (btn) btn.classList.add('checked');
       updateHeader(panel);
       persistChange(storageKey);
       flashStatus('salvo');
 
-      // atualiza a visualização do calendário
       renderCalendario();
       renderChallenges();
 
-      // se acabou de completar a folha, oferece nova folha
-      if (set.size >= total) {
+      // se acabou de completar a folha de daimoku, oferece nova folha
+      if (set.size >= total && storageKey === 'daimoku-v1') {
         setTimeout(() => openNewSheetModal(), 600);
       }
       return;
@@ -3140,6 +3257,39 @@ function markDaimokuFromCalendar() {
 
 // ===== Marcação retroativa =====
 let retroTargetDate = null;
+let retroTargetType = 'daimoku'; // 'daimoku' ou 'estudo'
+
+function retroStorageKey() {
+  return retroTargetType === 'estudo' ? 'estudo-v1' : 'daimoku-v1';
+}
+
+function retroPanelId() {
+  return retroTargetType === 'estudo' ? 'panel-estudo' : 'panel-daimoku';
+}
+
+function retroTotal() {
+  const panel = document.getElementById(retroPanelId());
+  if (panel) return parseInt(panel.dataset.total, 10) || (retroTargetType === 'estudo' ? 1000 : 7500);
+  return retroTargetType === 'estudo' ? 1000 : 7500;
+}
+
+function switchRetroType(type) {
+  if (type !== 'daimoku' && type !== 'estudo') return;
+  retroTargetType = type;
+  document.querySelectorAll('.retro-type-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.type === type);
+  });
+  const box = document.getElementById('retroCurrentBox');
+  if (box) box.classList.toggle('estudo', type === 'estudo');
+  updateRetroCurrent();
+  // reseta o botão zerar
+  const rm = document.getElementById('retroRemoveBtn');
+  if (rm) {
+    rm.classList.remove('confirm');
+    rm.textContent = 'zerar este dia';
+    rm.dataset.ok = '';
+  }
+}
 
 function formatDateBR(dateKey) {
   const parts = dateKey.split('-');
@@ -3159,53 +3309,58 @@ function formatDateBR(dateKey) {
 function openRetroModal(dateKey) {
   retroTargetDate = dateKey;
 
-  const hojeKey = dateToKey(new Date());
-  const title = document.getElementById('retroTitle');
-  if (title) title.textContent = dateKey === hojeKey ? 'Marcar daimoku' : 'Marcar daimoku retroativo';
-
   const dateEl = document.getElementById('retroDate');
   if (dateEl) dateEl.textContent = formatDateBR(dateKey);
 
-  updateRetroCurrent();
+  // começa sempre em Daimoku
+  switchRetroType('daimoku');
+
+  const title = document.getElementById('retroTitle');
+  const hojeKey = dateToKey(new Date());
+  if (title) title.textContent = dateKey === hojeKey ? 'Marcar' : 'Marcar retroativo';
 
   const inp = document.getElementById('retroCustomInput');
   if (inp) inp.value = '';
-
-  const rm = document.getElementById('retroRemoveBtn');
-  if (rm) {
-    rm.classList.remove('confirm');
-    rm.textContent = 'zerar este dia';
-    rm.dataset.ok = '';
-  }
 
   document.getElementById('retroModal').classList.add('active');
 }
 
 function updateRetroCurrent() {
   if (!retroTargetDate) return;
-  const counts = loadDailyCounts('daimoku-v1');
+  const counts = loadDailyCounts(retroStorageKey());
   const qtd = counts[retroTargetDate] || 0;
   const valEl = document.getElementById('retroCurrent');
   if (valEl) valEl.textContent = qtd.toLocaleString('pt-BR');
   const labelEl = document.getElementById('retroCurrentLabel');
-  if (labelEl) labelEl.textContent = qtd === 1 ? 'daimoku registrado' : 'daimokus registrados';
+  if (labelEl) {
+    const nome = retroTargetType === 'estudo' ? 'estudo' : 'daimoku';
+    const nomePlural = retroTargetType === 'estudo' ? 'estudos' : 'daimokus';
+    labelEl.textContent = (qtd === 1 ? nome : nomePlural) + ' registrados'.replace(/s$/, qtd === 1 ? '' : 's');
+    // simplificando:
+    if (qtd === 1) {
+      labelEl.textContent = (retroTargetType === 'estudo' ? 'estudo registrado' : 'daimoku registrado');
+    } else {
+      labelEl.textContent = (retroTargetType === 'estudo' ? 'estudos registrados' : 'daimokus registrados');
+    }
+  }
 }
 
 function addRetroDaimokus(quantidade) {
   if (!retroTargetDate) return;
   if (!quantidade || quantidade < 1) return;
 
-  const storageKey = 'daimoku-v1';
-  const panel = document.getElementById('panel-daimoku');
+  const storageKey = retroStorageKey();
+  const panel = document.getElementById(retroPanelId());
   if (!panel) return;
-  const total = parseInt(panel.dataset.total, 10) || 7500;
+  const total = retroTotal();
   const set = state[storageKey];
   if (!set) return;
 
-  // quantos daimokus faltam na folha atual
+  // quantos círculos faltam na folha atual
   const livres = total - set.size;
   if (livres <= 0) {
-    openNewSheetModal();
+    if (retroTargetType === 'daimoku') openNewSheetModal();
+    else flashStatus('folha de estudo completa');
     return;
   }
   const marcar = Math.min(quantidade, livres);
@@ -3234,50 +3389,34 @@ function addRetroDaimokus(quantidade) {
   renderCalendario();
   renderChallenges();
 
-  // se completou a folha, oferece nova
-  if (set.size >= total) {
+  // se completou a folha de daimoku, oferece nova
+  if (set.size >= total && retroTargetType === 'daimoku') {
     setTimeout(() => openNewSheetModal(), 600);
   }
 }
 
 function zerarDiaRetroativo() {
   if (!retroTargetDate) return;
-  const storageKey = 'daimoku-v1';
-  const counts = loadDailyCounts('daimoku-v1');
+  const storageKey = retroStorageKey();
+  const counts = loadDailyCounts(storageKey);
   const qtd = counts[retroTargetDate] || 0;
-  if (qtd <= 0) {
-    // nada para zerar, mas remove o dia da lista de dias com prática
-    const days = loadDays(storageKey);
-    if (days.has(retroTargetDate)) {
-      days.delete(retroTargetDate);
-      saveDays(storageKey, days);
-    }
-    persistChange(storageKey);
-    updateRetroCurrent();
-    renderCalendario();
-    renderChallenges();
-    flashStatus('salvo');
-    return;
-  }
 
-  const panel = document.getElementById('panel-daimoku');
-  if (!panel) return;
-  const set = state[storageKey];
-  if (!set) return;
+  const panel = document.getElementById(retroPanelId());
+  const set = panel ? state[storageKey] : null;
 
   // desmarca os últimos N círculos (os de maior índice)
-  const indices = Array.from(set).sort((a, b) => b - a);
-  let removidos = 0;
-  for (let i = 0; i < indices.length && removidos < qtd; i++) {
-    const idx = indices[i];
-    set.delete(idx);
-    const btn = panel.querySelector(`[data-index="${idx}"]`);
-    if (btn) btn.classList.remove('checked');
-    removidos++;
+  if (set && qtd > 0) {
+    const indices = Array.from(set).sort((a, b) => b - a);
+    let removidos = 0;
+    for (let i = 0; i < indices.length && removidos < qtd; i++) {
+      const idx = indices[i];
+      set.delete(idx);
+      const btn = panel.querySelector(`[data-index="${idx}"]`);
+      if (btn) btn.classList.remove('checked');
+      removidos++;
+    }
+    incrementDailyCount(storageKey, -qtd, retroTargetDate);
   }
-
-  // zera a contagem daquele dia
-  incrementDailyCount(storageKey, -qtd, retroTargetDate);
 
   // remove o dia da lista de dias com prática
   const days = loadDays(storageKey);
@@ -3286,7 +3425,7 @@ function zerarDiaRetroativo() {
     saveDays(storageKey, days);
   }
 
-  updateHeader(panel);
+  if (panel) updateHeader(panel);
   persistChange(storageKey);
   flashStatus('salvo');
 
@@ -3971,7 +4110,7 @@ function setupMantraLoop() {
 function getMantraSpeed() {
   try {
     const v = parseFloat(localStorage.getItem('mantra-speed'));
-    if (v === 0.75 || v === 1 || v === 1.1) return v;
+    if (v === 0.8 || v === 1 || v === 1.1) return v;
   } catch (e) {}
   return 1;
 }
@@ -4233,7 +4372,8 @@ function init() {
   let savedTab = 'calendario';
   try {
     const t = localStorage.getItem('active-tab');
-    if (t === 'calendario' || t === 'daimoku' || t === 'estudo' || t === 'timer' || t === 'audio') savedTab = t;
+    if (t === 'calendario' || t === 'daimoku' || t === 'timer' || t === 'audio') savedTab = t;
+    // 'estudo' foi removido da navegação; cai de volta para o calendário
   } catch (e) {}
   switchTab(savedTab);
 
@@ -4243,9 +4383,18 @@ function init() {
   const calPrev = document.getElementById('calPrevBtn');
   const calNext = document.getElementById('calNextBtn');
   const calMark = document.getElementById('calMarkBtn');
+  const calMarkEstudo = document.getElementById('calMarkEstudoBtn');
   if (calPrev) calPrev.addEventListener('click', () => changeCalMonth(-1));
   if (calNext) calNext.addEventListener('click', () => changeCalMonth(1));
   if (calMark) calMark.addEventListener('click', markDaimokuFromCalendar);
+  if (calMarkEstudo) calMarkEstudo.addEventListener('click', markEstudoFromCalendar);
+
+  // Botões de tipo no modal retroativo
+  document.querySelectorAll('.retro-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      switchRetroType(btn.dataset.type);
+    });
+  });
 
   // Delegação de clique nas células do calendário para abrir marcação retroativa
   const calGrid = document.getElementById('calGrid');
