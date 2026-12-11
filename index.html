@@ -1895,9 +1895,9 @@
 
 <nav class="tabs">
   <div class="tabs-inner">
-    <button class="tab active" data-tab="calendario">Calendário</button>
+    <button class="tab" data-tab="calendario">Calendário</button>
     <button class="tab" data-tab="daimoku">Daimoku</button>
-    <button class="tab" data-tab="timer">Orações</button>
+    <button class="tab active" data-tab="timer">Orações</button>
   </div>
 </nav>
 
@@ -1908,7 +1908,7 @@
   <button class="sync-bar-btn" id="syncEditBtn">alterar</button>
 </div>
 
-<div class="panel active" id="panel-calendario">
+<div class="panel" id="panel-calendario">
   <div class="cal-wrap">
     <div class="cal-header">
       <button class="cal-nav-btn" id="calPrevBtn" aria-label="Mês anterior">‹</button>
@@ -2042,7 +2042,7 @@
   </main>
 </div>
 
-<div class="panel" id="panel-timer">
+<div class="panel active" id="panel-timer">
   <div class="timer-container">
     <div class="timer-display" id="timerDisplay">00:00</div>
     <div class="timer-clock" id="timerClock">&nbsp;</div>
@@ -4455,7 +4455,7 @@ function init() {
     updateHeader(panel);
   });
 
-  let savedTab = 'calendario';
+  let savedTab = 'timer';
   try {
     const t = localStorage.getItem('active-tab');
     if (t === 'calendario' || t === 'daimoku' || t === 'timer') savedTab = t;
