@@ -996,14 +996,14 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2C2419;
+    background: #A63B2A;
     display: block;
   }
   .cal-day-dot.estudo {
-    background: #A63B2A;
+    background: #2C2419;
   }
   body.dark .cal-day-dot.estudo {
-    background: #E08787;
+    background: #E6DED4;
   }
   .cal-day-dot.hidden {
     visibility: hidden;
@@ -1050,12 +1050,12 @@
     font-family: 'Cormorant Garamond', serif;
     font-size: 48px;
     line-height: 1;
-    color: #2C2419;
+    color: #A63B2A;
     font-variant-numeric: tabular-nums;
     font-weight: 500;
   }
   .cal-today-info-estudo .cal-today-count {
-    color: #A63B2A;
+    color: #2C2419;
   }
   .cal-today-label {
     font-family: 'Manrope', sans-serif;
@@ -1075,7 +1075,7 @@
     display: block;
     width: 100%;
     padding: 18px 16px;
-    background: #2C2419;
+    background: #A63B2A;
     color: #F2EBDA;
     border: none;
     font-family: 'Manrope', sans-serif;
@@ -1087,12 +1087,12 @@
     -webkit-tap-highlight-color: transparent;
     transition: background 150ms ease, transform 100ms ease;
   }
-  .cal-mark-btn:hover { background: #1F1B16; }
+  .cal-mark-btn:hover { background: #8B2E2E; }
   .cal-mark-btn:active { transform: scale(0.98); }
   .cal-mark-btn-estudo {
-    background: #A63B2A;
+    background: #2C2419;
   }
-  .cal-mark-btn-estudo:hover { background: #8B2E2E; }
+  .cal-mark-btn-estudo:hover { background: #1F1B16; }
 
   /* Modo escuro do calendário */
   body.dark .cal-nav-btn {
@@ -1105,21 +1105,21 @@
   body.dark .cal-day { color: #E6DED4; }
   body.dark .cal-day.future { color: #4A4640; }
   body.dark .cal-day.today { border-color: #E6DED4; }
-  body.dark .cal-day-dot { background: #E6DED4; }
+  body.dark .cal-day-dot { background: #E08787; }
   body.dark .cal-day-count { color: #8B847C; }
-  body.dark .cal-today-count { color: #E6DED4; }
-  body.dark .cal-today-info-estudo .cal-today-count { color: #E08787; }
+  body.dark .cal-today-count { color: #E08787; }
+  body.dark .cal-today-info-estudo .cal-today-count { color: #E6DED4; }
   body.dark .cal-today-label { color: #8B847C; }
   body.dark .cal-mark-btn {
-    background: #E6DED4;
-    color: #000;
-  }
-  body.dark .cal-mark-btn:hover { background: #F2EBDA; }
-  body.dark .cal-mark-btn-estudo {
     background: #E08787;
     color: #000;
   }
-  body.dark .cal-mark-btn-estudo:hover { background: #F0A0A0; }
+  body.dark .cal-mark-btn:hover { background: #F0A0A0; }
+  body.dark .cal-mark-btn-estudo {
+    background: #E6DED4;
+    color: #000;
+  }
+  body.dark .cal-mark-btn-estudo:hover { background: #F2EBDA; }
 
   /* Dias de desafio no calendário */
   .cal-day.in-challenge {
@@ -1305,14 +1305,14 @@
     color: #2C2419;
   }
   .retro-type-btn.active[data-type="daimoku"] {
-    background: #2C2419;
-    color: #F2EBDA;
-    border-color: #2C2419;
-  }
-  .retro-type-btn.active[data-type="estudo"] {
     background: #A63B2A;
     color: #F2EBDA;
     border-color: #A63B2A;
+  }
+  .retro-type-btn.active[data-type="estudo"] {
+    background: #2C2419;
+    color: #F2EBDA;
+    border-color: #2C2419;
   }
   body.dark .retro-type-btn {
     border-color: #4A4640;
@@ -1323,14 +1323,14 @@
     color: #E6DED4;
   }
   body.dark .retro-type-btn.active[data-type="daimoku"] {
-    background: #E6DED4;
-    color: #000;
-    border-color: #E6DED4;
-  }
-  body.dark .retro-type-btn.active[data-type="estudo"] {
     background: #E08787;
     color: #000;
     border-color: #E08787;
+  }
+  body.dark .retro-type-btn.active[data-type="estudo"] {
+    background: #E6DED4;
+    color: #000;
+    border-color: #E6DED4;
   }
   .retro-current {
     text-align: center;
@@ -1341,16 +1341,17 @@
     flex-direction: column;
     gap: 4px;
   }
-  .retro-current.estudo .retro-current-value { color: #A63B2A; }
-  body.dark .retro-current.estudo .retro-current-value { color: #E08787; }
+  .retro-current.estudo .retro-current-value { color: #2C2419; }
+  body.dark .retro-current.estudo .retro-current-value { color: #E6DED4; }
   .retro-current-value {
     font-family: 'Cormorant Garamond', serif;
     font-size: 42px;
     line-height: 1;
-    color: #2C2419;
+    color: #A63B2A;
     font-variant-numeric: tabular-nums;
     font-weight: 500;
   }
+  body.dark .retro-current-value { color: #E08787; }
   .retro-current-label {
     font-family: 'Manrope', sans-serif;
     font-size: 10px;
@@ -1930,18 +1931,18 @@
     </div>
     <div class="cal-grid" id="calGrid"></div>
     <div class="cal-today-info-row">
-      <div class="cal-today-info" id="calTodayInfo">
-        <span class="cal-today-count" id="calTodayCount">0</span>
-        <span class="cal-today-label">daimokus hoje</span>
-      </div>
       <div class="cal-today-info cal-today-info-estudo" id="calTodayInfoEstudo">
         <span class="cal-today-count" id="calTodayCountEstudo">0</span>
         <span class="cal-today-label">estudos hoje</span>
       </div>
+      <div class="cal-today-info" id="calTodayInfo">
+        <span class="cal-today-count" id="calTodayCount">0</span>
+        <span class="cal-today-label">daimokus hoje</span>
+      </div>
     </div>
     <div class="cal-mark-row">
-      <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
       <button class="cal-mark-btn cal-mark-btn-estudo" id="calMarkEstudoBtn">marcar estudo</button>
+      <button class="cal-mark-btn" id="calMarkBtn">marcar daimoku</button>
     </div>
 
     <div class="cal-challenges" id="calChallenges">
