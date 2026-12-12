@@ -524,7 +524,12 @@
   .prayer-select-btn:hover {
     background: rgba(184, 174, 154, 0.2);
   }
-  .prayer-select-btn.active {
+  .prayer-select-btn.active[data-prayer="daimoku"] {
+    background: #A63B2A;
+    border-color: #A63B2A;
+    color: #F2EBDA;
+  }
+  .prayer-select-btn.active[data-prayer="gongyo"] {
     background: #2C2419;
     border-color: #2C2419;
     color: #F2EBDA;
@@ -536,7 +541,12 @@
   body.dark .prayer-select-btn:hover {
     background: rgba(230, 222, 212, 0.08);
   }
-  body.dark .prayer-select-btn.active {
+  body.dark .prayer-select-btn.active[data-prayer="daimoku"] {
+    background: #E08787;
+    border-color: #E08787;
+    color: #000;
+  }
+  body.dark .prayer-select-btn.active[data-prayer="gongyo"] {
     background: #E6DED4;
     border-color: #E6DED4;
     color: #000;
