@@ -3725,7 +3725,6 @@ function switchTab(tabId) {
   if (tabId === 'calendario') {
     try { renderCalendario(); renderChallenges(); } catch (e) {}
   }
-  try { localStorage.setItem('active-tab', tabId); } catch (e) {}
 }
 
 // expõe globais para os onclicks inline
@@ -4466,13 +4465,8 @@ function init() {
     updateHeader(panel);
   });
 
-  let savedTab = 'timer';
-  try {
-    const t = localStorage.getItem('active-tab');
-    if (t === 'calendario' || t === 'daimoku' || t === 'timer') savedTab = t;
-    // 'estudo' e 'audio' foram removidos da navegação; caem de volta para o calendário
-  } catch (e) {}
-  switchTab(savedTab);
+  // app sempre abre na aba de orações, não salva a última aberta
+  switchTab('timer');
 
   // === Aba Calendário: handlers e render inicial ===
   renderCalendario();
