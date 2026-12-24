@@ -3691,7 +3691,9 @@ function setSyncCode(code) {
   unsubscribeAll();
   if (code) {
     // ao entrar em uma nova sync code, faz upload inicial e começa a ouvir
+    // só painéis com data-storage (daimoku-v1, estudo-v1), nunca Calendário ou Orações
     document.querySelectorAll('.panel').forEach(panel => {
+      if (!panel.dataset.storage) return;
       subscribeCloud(panel.dataset.storage);
     });
     flashStatus('conectando à nuvem', 'syncing');
