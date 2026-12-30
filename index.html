@@ -4634,6 +4634,35 @@ function init() {
     document.getElementById('syncValue').style.cursor = 'pointer';
     document.getElementById('syncValue').addEventListener('click', openSyncModal);
   }
+
+  // === Atalho de início rápido via URL ===
+  // Exemplo: ?autostart=15&prayer=daimoku&speed=1.15
+  // Ao abrir pelo atalho, já troca para a aba Orações, define a oração e a
+  // velocidade, e começa o timer com a duração pedida.
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const autostart = parseInt(params.get('autostart') || '', 10);
+    if (!isNaN(autostart) && autostart > 0 && autostart <= 600) {
+      const prayer = params.get('prayer');
+      if (prayer === 'daimoku' || prayer === 'gongyo') {
+        setActivePrayer(prayer);
+      }
+      const speedStr = params.get('speed');
+      if (speedStr === 'max') {
+        setMantraSpeed(1.15);
+      } else {
+        const speed = parseFloat(speedStr);
+        if (speed === 0.8 || speed === 1 || speed === 1.15) {
+          setMantraSpeed(speed);
+        }
+      }
+      switchTab('timer');
+      // pequeno atraso para o Safari destravar o áudio do contexto do carregamento
+      setTimeout(() => {
+        try { startTimer(autostart); } catch (e) {}
+      }, 300);
+    }
+  } catch (e) {}
 }
 
 // aguarda o Firebase carregar antes de inicializar
